@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Recommendation Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff0055, #7f00ff);
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-style: italic;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .genres {
+            background: #161b22;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .genres h2 {
+            margin-bottom: 1rem;
+            color: #ff79c6;
+            font-size: 1.5rem;
+        }
+
+        .genres button {
+            margin: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            background: #7f00ff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .genres button:hover {
+            background: #ff0055;
+            transform: translateY(-2px);
+        }
+
+        .genres button.active {
+            background: #ff0055;
+            box-shadow: 0 0 15px #ff0055;
+            transform: translateY(-2px);
+        }
+
+        .recommendations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            opacity: 1;
+            transform: scale(1);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #58a6ff;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #222;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .genre-tag {
+            display: inline-block;
+            background: #ff0055;
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .rating {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #161b22;
+            color: #888;
+            margin-top: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Anime Recommendation Hub</h1>
+        <p>Find your next favorite anime based on genres!</p>
+    </header>
+
+    <div class="container">
+        <section class="genres">
+            <h2>Select Genre</h2>
+            <button class="genre-btn" data-genre="all">All</button>
+            <button class="genre-btn" data-genre="action">Action</button>
+            <button class="genre-btn" data-genre="romance">Romance</button>
+            <button class="genre-btn" data-genre="comedy">Comedy</button>
+            <button class="genre-btn" data-genre="fantasy">Fantasy</button>
+            <button class="genre-btn" data-genre="sci-fi">Sci-Fi</button>
+            <button class="genre-btn" data-genre="slice of life">Slice of Life</button>
+        </section>
+
+        <section class="recommendations" id="recommendations-container">
+            <div class="card" data-genres="action,dark fantasy">
+                <h3>Attack on Titan</h3>
+                <p>
+                    <span class="genre-tag">Action</span> 
+                    <span class="genre-tag">Dark Fantasy</span>
+                </p>
+                <p>In a world where humanity is on the brink of extinction due to giant humanoid Titans, young soldiers fight to protect mankind inside walled cities.</p>
+                <p class="rating">⭐ 9.0/10</p>
+            </div>
+
+            <div class="card" data-genres="romance,drama">
+                <h3>Your Name</h3>
+                <p><span class="genre-tag">Romance</span> <span class="genre-tag">Drama</span></p>
+                <p>A touching story about two strangers who mysteriously start switching bodies and form a deep connection despite living miles apart.</p>
+                <p class="rating">⭐ 8.9/10</p>
+            </div>
+
+            <div class="card" data-genres="comedy,action">
+                <h3>One Punch Man</h3>
+                <p><span class="genre-tag">Comedy</span> <span class="genre-tag">Action</span></p>
+                <p>Saitama, a hero who can defeat anyone with a single punch, struggles with boredom as he seeks a true challenge in his overpowered life.</p>
+                <p class="rating">⭐ 8.5/10</p>
+            </div>
+
+            <div class="card" data-genres="sci-fi,thriller">
+                <h3>Steins;Gate</h3>
+                <p><span class="genre-tag">Sci-Fi</span> <span class="genre-tag">Thriller</span></p>
+                <p>A group of friends accidentally invent a device that can send messages to the past, leading to consequences that spiral out of control.</p>
+                <p class="rating">⭐ 9.1/10</p>
+            </div>
+
+            <div class="card" data-genres="romance,slice of life">
+                <h3>Clannad: After Story</h3>
+                <p><span class="genre-tag">Romance</span> <span class="genre-tag">Slice of Life</span></p>
+                <p>An emotional tale following Tomoya and Nagisa as they face love, struggles, and the challenges of building a family together.</p>
+                <p class="rating">⭐ 9.0/10</p>
+            </div>
+
+            <div class="card" data-genres="action,fantasy">
+                <h3>Demon Slayer</h3>
+                <p><span class="genre-tag">Action</span> <span class="genre-tag">Fantasy</span></p>
+                <p>Tanjiro Kamado joins the Demon Slayer Corps to avenge his family and cure his sister, who was turned into a demon.</p>
+                <p class="rating">⭐ 8.7/10</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2025 Anime Recommendation Hub | Data is sample only
+    </footer>
+
+    <script>
+        const genreButtons = document.querySelectorAll('.genre-btn');
+        const animeCards = document.querySelectorAll('.card');
+
+        genreButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove 'active' class from all buttons
+                genreButtons.forEach(btn => btn.classList.remove('active'));
+                // Add 'active' class to the clicked button
+                button.classList.add('active');
+
+                const selectedGenre = button.dataset.genre;
+
+                animeCards.forEach(card => {
+                    const genres = card.dataset.genres.split(',').map(g => g.trim());
+                    if (selectedGenre === 'all' || genres.includes(selectedGenre)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Set 'All' button as active by default on page load
+        document.querySelector('.genre-btn[data-genre="all"]').click();
+
+        // Conceptual API function (not active, for demonstration)
+        async function fetchRecommendations(genre) {
+            try {
+                // Replace with a real API endpoint
+                // const response = await fetch(`https://api.example.com/anime?genre=${genre}`);
+                // const data = await response.json();
+                // Instead of fetching, we'll just log to show how it would work
+                console.log(`Fetching recommendations for genre: ${genre}`);
+                // The next step would be to render the new cards based on the fetched data
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+    </script>
+</body>
+</html>
